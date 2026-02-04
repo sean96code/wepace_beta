@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WePace 跑者配速策略快速生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card" id="inputCard">
+            <div class="header-with-about">
+                <h1>🏃 WePace 跑者配速策略快速生成器</h1>
+                <button type="button" class="btn-about" onclick="showAbout()">关于</button>
+            </div>
+            <p class="subtitle">制定渐进加速的比赛配速策略</p>
+            
+            <form id="paceForm">
+                <div class="form-group">
+                    <label for="distance">比赛距离（公里）</label>
+                    <input type="number" id="distance" min="1" max="100" step="1" placeholder="例如：3, 5, 10" required>
+                    <small>请输入 1-100 之间的整数公里数</small>
+                </div>
+
+                <div class="form-group">
+                    <label>目标成绩</label>
+                    <div class="time-inputs">
+                        <div class="time-field">
+                            <input type="number" id="hours" min="0" max="99" value="0" required>
+                            <span>小时</span>
+                        </div>
+                        <div class="time-field">
+                            <input type="number" id="minutes" min="0" max="59" value="0" required>
+                            <span>分钟</span>
+                        </div>
+                        <div class="time-field">
+                            <input type="number" id="seconds" min="0" max="59" value="0" required>
+                            <span>秒</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="paceRange">配速变化范围（秒）</label>
+                    <input type="number" id="paceRange" min="1" max="300" step="1" placeholder="例如：10, 15, 30" required>
+                    <small class="pace-range-desc">配速变化范围是指您想在这场比赛中跑出的最慢一公里和最快一公里配速与平均配速的偏差范围</small>
+                </div>
+
+                <button type="submit" class="btn-calculate">计算配速策略</button>
+            </form>
+        </div>
+
+        <div class="card hidden" id="resultCard">
+            <div class="result-header">
+                <h2>📊 你的配速策略</h2>
+                <button class="btn-back" onclick="showInput()">返回修改</button>
+            </div>
+            <div class="congrats-message" id="congratsMessage">
+                <span class="congrats-icon">🎉</span>
+                <span class="congrats-text">祝您取得比赛好成绩，加油！</span>
+            </div>
+            
+            <div class="summary">
+                <div class="summary-item">
+                    <span class="label">总距离</span>
+                    <span class="value" id="summaryDistance">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">目标成绩</span>
+                    <span class="value" id="summaryTime">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">平均配速</span>
+                    <span class="value" id="summaryPace">-</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="paceTable">
+                    <thead>
+                        <tr>
+                            <th>公里</th>
+                            <th>目标配速</th>
+                            <th>该公里用时</th>
+                            <th>累计用时</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paceTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="paceChart"></canvas>
+            </div>
+
+            <button class="btn-calculate" onclick="showInput()">重新计算</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- 关于弹窗 -->
+    <div class="modal-overlay hidden" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>关于 WePace</h3>
+                <button class="btn-close" onclick="hideAbout()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="developer-info">
+                    <div class="avatar">
+                        <img src="avatar.png" alt="开发者头像" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23e2e8f0%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 font-size=%2235%22>👤</text></svg>'">
+                    </div>
+                    <div class="dev-details">
+                        <p class="dev-name">Sean</p>
+                        <p class="dev-email">📧 seanforwork@qq.com</p>
+                    </div>
+                </div>
+                <div class="about-description">
+                    <p>WePace 是一个轻量化的配速策略制定工具，旨在帮助跑者在训练或竞速过程中获得科学、合理的配速参考方案。</p>
+                    <p>通过渐进加速的策略，让每位跑者都能找到适合自己的比赛节奏，助力所有跑者不断进步和提高！🏃‍♂️🏃‍♀️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
